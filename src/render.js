@@ -101,10 +101,6 @@ ${header(c, true)}
 <div class="btns"><a class="btn btn-acc" href="/concerts/">Upcoming concerts</a><a class="btn btn-line" href="/join/">Audition to join</a></div>
 </div></div></section>
 ${next ? `<a class="next" href="/concerts/${esc(next.id)}/"><div class="wrap next-in"><span class="lbl acc">Next concert</span><span class="next-t">${esc(next.title)}</span><span class="muted">${esc([eventWhen(next), next.venue].filter(Boolean).join(' · '))}</span><span class="next-go">${safeUrl(next.ticketUrl) ? 'Book tickets' : 'Details'} →</span></div></a>` : ''}
-<section class="split">${s.featureImage ? `<img src="${esc(o.img(s.featureImage))}" alt="The orchestra in rehearsal" loading="lazy">` : '<div></div>'}
-<div class="split-txt"><h2>${esc(s.featureTitle)}</h2><p class="muted">${esc(s.featureText)}</p>
-<a class="row-link" href="/about/"><b>Mus'Art Wind Orchestra →</b><span class="muted">${esc(c.pages.about.intro)}</span></a>
-<a class="row-link" href="/mywo/"><b>Mus'Art Youth Wind Orchestra →</b><span class="muted">${esc(c.pages.mywo.intro)}</span></a></div></section>
 ${news.length ? `<section class="sec"><div class="wrap"><div class="sec-h"><h2>News</h2><a class="muted" href="/news/">All news →</a></div><div class="grid3">${news.map((n) => newsCard(n, o)).join('')}</div></div></section>` : ''}
 ${joinBand(c)}`;
   }
