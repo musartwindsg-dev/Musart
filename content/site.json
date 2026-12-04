@@ -1,0 +1,139 @@
+{
+  "settings": {
+    "siteName": "Mus'Art Wind Orchestra",
+    "shortName": "Mus'Art",
+    "hero": {
+      "eyebrow": "Jurong Green CC · Since 1998",
+      "title": "Mus'Art Wind Orchestra",
+      "subtitle": "Wind music for Jurong West, in the concert hall and the heartlands.",
+      "image": "images/hero.jpg"
+    },
+    "featureImage": "images/conductor.jpg",
+    "featureTitle": "Two orchestras, one community",
+    "featureText": "Every year we perform in concert halls and across Singapore's heartlands, especially during the festive season.",
+    "address": "Jurong Green Community Club, 6 Jurong West Ave 1, Singapore 649520",
+    "email": "enquiry@mwo.sg",
+    "mapUrl": "https://goo.gl/maps/B1MbBAmS7h22",
+    "joinFormUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdXDVHgWHiTXRGFuZ7ZejCeX9XsKqWimbDfWzglNNcC4KDDjA/viewform",
+    "social": {
+      "mwo": {
+        "facebook": "https://www.facebook.com/musartwind",
+        "instagram": "https://www.instagram.com/musartwind",
+        "youtube": "https://www.youtube.com/channel/UCMUD97n3OzCVsoivU-OXTlQ"
+      },
+      "mywo": {
+        "facebook": "https://www.facebook.com/musartyouth",
+        "instagram": "https://www.instagram.com/musartyouthwind",
+        "youtube": "https://www.youtube.com/channel/UC_oYmNCH5OUTzY-KhSM5p6g"
+      }
+    },
+    "related": [
+      { "label": "Band Fusion", "url": "https://bandfusion.sg" },
+      { "label": "The Band Post", "url": "https://thebandpost.com" }
+    ]
+  },
+  "events": [
+    {
+      "id": "amber-tides",
+      "title": "Amber Tides",
+      "ensemble": "MWO",
+      "status": "upcoming",
+      "date": "",
+      "dateText": "2 shows · dates to be announced",
+      "time": "",
+      "venue": "",
+      "tagline": "Before the skyline rose, the tides remembered.",
+      "summary": "A concert set in 1947, presented by the Mus'Art Wind Orchestra over two shows.",
+      "body": "",
+      "image": "",
+      "ticketUrl": "",
+      "programmeUrl": ""
+    },
+    {
+      "id": "legends",
+      "title": "Legends",
+      "ensemble": "MYWO",
+      "status": "past",
+      "date": "",
+      "dateText": "",
+      "time": "",
+      "venue": "",
+      "tagline": "",
+      "summary": "A fun-filled night of music-making by the Mus'Art Youth Wind Orchestra, from chamber groups to full band.",
+      "body": "",
+      "image": "",
+      "ticketUrl": "",
+      "programmeUrl": ""
+    },
+    {
+      "id": "jurong-west-end",
+      "title": "Jurong West End",
+      "ensemble": "MWO",
+      "status": "",
+      "date": "2025-09-28",
+      "dateText": "",
+      "time": "5pm",
+      "venue": "SOTA Concert Hall",
+      "tagline": "From Broadway to the Heartlands",
+      "summary": "Musical theatre favourites, and the story of a newcomer finding her place in Jurong.",
+      "body": "The centrepiece is **A Little Noise**, which follows Sarah, a newlywed who moves to Jurong looking for a quiet life and finds a lively community instead. When tragedy strikes, she must decide whether this new place can truly become home.\n\nThe programme also features music from **Miss Saigon**, **Chess** and **Les Misérables**.",
+      "image": "",
+      "ticketUrl": "https://mwo_alittlenoise.eventbrite.sg/",
+      "programmeUrl": "https://www.mwo.sg/images/articles/Events/MWO_Jurong_West_End/MWO-Jurong-West-End-Programme-Booklet.pdf"
+    },
+    {
+      "id": "ghibli-mania",
+      "title": "Ghibli Mania",
+      "ensemble": "MWO",
+      "status": "past",
+      "date": "",
+      "dateText": "",
+      "time": "",
+      "venue": "",
+      "tagline": "",
+      "summary": "Music from the films of Studio Ghibli, including a medley from My Neighbor Totoro.",
+      "body": "",
+      "image": "",
+      "ticketUrl": "",
+      "programmeUrl": ""
+    }
+  ],
+  "news": [],
+  "pages": {
+    "about": {
+      "title": "Mus'Art Wind Orchestra",
+      "intro": "A community wind orchestra under the wing of Jurong Green Community Club, formed in 1998.",
+      "body": "The Mus'Art Wind Orchestra (MWO) performs several times a year, in concert halls and in Singapore's heartland communities, especially during festive periods.\n\n## Achievements\n\nAfter taking part in the 15th World Music Contest in Kerkrade, the Netherlands, MWO returned for the 16th contest in 2009 and won **First Prize in the First Division**.\n\n## Our musicians\n\nMWO is for musicians who have finished their studies and want to keep playing wind music. New members are welcome to sit in on a few rehearsals before auditioning. See [Join us](/join/) for the audition requirements."
+    },
+    "mywo": {
+      "title": "Mus'Art Youth Wind Orchestra",
+      "intro": "Community ensemble experience for younger musicians, since 2011.",
+      "body": "The Mus'Art Youth Wind Orchestra (MYWO) was formed to give younger musicians the experience of making music in a community ensemble. It held its inaugural concert in June 2011.\n\nIn 2017, under Music Director Wilson Ong, MYWO won a **Gold Medal with Distinction** at the World Music Contest in Kerkrade, the Netherlands.\n\n## Instruments\n\nMYWO members are encouraged to bring their own instruments. Tuba, string bass and percussion (including keyboards) are provided."
+    },
+    "director": {
+      "title": "Wilson Ong",
+      "intro": "Music Director",
+      "body": "Wilson Ong is the Music Director of the Mus'Art Wind Orchestra. He is pursuing a Master's in Conducting at the Yong Siew Toh Conservatory of Music, National University of Singapore, under Jason Lai, and was part of the conservatory's first graduating class in 2007.\n\nIn 2017 he led the Mus'Art Youth Wind Orchestra to a Gold Medal with Distinction at the World Music Contest in Kerkrade, the Netherlands. He also won first prize at the Douglas Bostock conducting competition in Bangkok.\n\nHe performs across classical, jazz and pop, has worked with internationally known artists, and has contributed to musicals and operas. He holds a diploma in Mass Communication from Ngee Ann Polytechnic.\n\nWilson has also brought music education to Changi Prisons to support inmates' rehabilitation. His aim is to make classical and instrumental music more accessible to new audiences through creative programming."
+    },
+    "faqs": {
+      "title": "FAQs",
+      "items": [
+        { "q": "What is MWO / MYWO?", "a": "MWO is the Mus'Art Wind Orchestra. MYWO is the Mus'Art Youth Wind Orchestra." },
+        { "q": "What instruments does MWO accept?", "a": "The standard wind band instruments: flute, double reeds, clarinet, saxophone, trumpet, French horn, euphonium, trombone, tuba, string bass and percussion." },
+        { "q": "I'd like to join MWO / MYWO. What do I need to do?", "a": "Submit the online application form. Our Recruitment Officer will contact you when a project, such as a concert, is upcoming or ongoing. You'll be invited to attend practices, and an audition and interview may follow." },
+        { "q": "Do MWO / MYWO provide instruments?", "a": "Members who pass the audition may use instruments provided by the Community Club. MYWO members are encouraged to bring their own, except for tuba, string bass and percussion (including keyboards)." }
+      ]
+    },
+    "join": {
+      "title": "Play with us",
+      "intro": "Sit in on a few rehearsals, then audition.",
+      "body": "We welcome wind and percussion players who want to keep making music after their studies.\n\n## How it works\n\n- Submit the online application form.\n- Our Recruitment Officer will contact you when a project is upcoming or ongoing.\n- Attend a few practices.\n- Audition and, if needed, a short interview.\n\n## Audition requirements\n\n- Two contrasting pieces or studies, such as one fast and one slow\n- Major and minor scales, up to four sharps and four flats\n- Sight-reading"
+    },
+    "contact": {
+      "title": "Contact us",
+      "intro": "We rehearse at Jurong Green Community Club.",
+      "body": "## Getting there\n\nTake bus 98 or 334 from Jurong East Interchange. Buses 99, 157, 198, 335 and 502 also serve the area.\n\nThe Community Club is open from 9am to 10pm."
+    }
+  },
+  "media": {}
+}
