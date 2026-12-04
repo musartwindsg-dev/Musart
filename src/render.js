@@ -93,7 +93,6 @@
     const s = c.settings, h = s.hero || {};
     const { up, past } = splitEvents(c, o.today);
     const next = up[0];
-    const grid = up.concat(past).slice(0, 4);
     const news = (c.news || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 3);
     return `<section class="hero">${h.image ? `<img class="hero-img" src="${esc(o.img(h.image))}" alt="">` : ''}<div class="hero-shade"></div>
 ${header(c, true)}
@@ -102,8 +101,6 @@ ${header(c, true)}
 <div class="btns"><a class="btn btn-acc" href="/concerts/">Upcoming concerts</a><a class="btn btn-line" href="/join/">Audition to join</a></div>
 </div></div></section>
 ${next ? `<a class="next" href="/concerts/${esc(next.id)}/"><div class="wrap next-in"><span class="lbl acc">Next concert</span><span class="next-t">${esc(next.title)}</span><span class="muted">${esc([eventWhen(next), next.venue].filter(Boolean).join(' · '))}</span><span class="next-go">${safeUrl(next.ticketUrl) ? 'Book tickets' : 'Details'} →</span></div></a>` : ''}
-<section class="sec"><div class="wrap"><div class="sec-h"><h2>Concerts</h2><a class="muted" href="/concerts/">View all →</a></div>
-<div class="grid4">${grid.map((e) => card(e, o)).join('')}</div></div></section>
 <section class="split">${s.featureImage ? `<img src="${esc(o.img(s.featureImage))}" alt="The orchestra in rehearsal" loading="lazy">` : '<div></div>'}
 <div class="split-txt"><h2>${esc(s.featureTitle)}</h2><p class="muted">${esc(s.featureText)}</p>
 <a class="row-link" href="/about/"><b>Mus'Art Wind Orchestra →</b><span class="muted">${esc(c.pages.about.intro)}</span></a>
