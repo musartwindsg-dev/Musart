@@ -25,9 +25,9 @@ for (const route of R.routes(content).concat(['/404/'])) {
 <meta name="description" content="${desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="${R.FONTS}">
+<link rel="stylesheet" href="${R.esc(R.fontsUrl(content))}">
 <link rel="stylesheet" href="/site.css">
-<style>body{margin:0;background:#0F0C09}</style>
+<style>body{margin:0;background:${R.theme(content).background.replace(/[;{}<>"]/g,'')}}</style>
 </head>
 <body>
 ${page.html}
