@@ -6,6 +6,10 @@
 
   function inline(s) {
     let t = esc(s);
+    t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) => {
+      const u = safeUrl(url.replace(/&amp;/g, '&'));
+      return u ? `<img class="pic" src="${esc(u)}" alt="${alt}" loading="lazy">` : '';
+    });
     t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     t = t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, label, url) => {
       const u = safeUrl(url.replace(/&amp;/g, '&'));
@@ -14,16 +18,27 @@
     return t;
   }
 
+  const IMG_LINE = /^\s*(?:\[\s*)?!\[([^\]]*)\]\(([^)\s]+)\)(?:\s*\]\(([^)\s]+)\))?\s*$/;
+  function figure(line) {
+    const m = IMG_LINE.exec(line), u = safeUrl(m[2]), href = safeUrl(m[3] || m[2]);
+    if (!u) return '';
+    return `<figure><a href="${esc(href)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(m[1])}" loading="lazy"></a>${m[1] ? `<figcaption>${esc(m[1])}</figcaption>` : ''}</figure>`;
+  }
   function md(src) {
     if (!src) return '';
-    const blocks = String(src).replace(/\r/g, '').split(/\n{2,}/);
-    return blocks.map((b) => {
-      const lines = b.split('\n').filter((l) => l.trim());
-      if (!lines.length) return '';
-      if (lines.every((l) => /^\s*-\s+/.test(l))) return '<ul>' + lines.map((l) => '<li>' + inline(l.replace(/^\s*-\s+/, '')) + '</li>').join('') + '</ul>';
-      if (/^##\s+/.test(lines[0])) return '<h2>' + inline(lines[0].replace(/^##\s+/, '')) + '</h2>' + (lines.length > 1 ? '<p>' + lines.slice(1).map(inline).join('<br>') + '</p>' : '');
-      return '<p>' + lines.map(inline).join('<br>') + '</p>';
-    }).join('\n');
+    const blocks = String(src).replace(/\r/g, '').split(/\n{2,}/).map((b) => b.split('\n').filter((l) => l.trim())).filter((l) => l.length);
+    const out = [];
+    for (let i = 0; i < blocks.length; i++) {
+      const lines = blocks[i];
+      if (lines.every((l) => IMG_LINE.test(l))) {
+        const pics = lines.slice();
+        while (i + 1 < blocks.length && blocks[i + 1].every((l) => IMG_LINE.test(l))) pics.push(...blocks[++i]);
+        out.push(`<div class="${pics.length > 1 ? 'gallery' : 'single'}">${pics.map(figure).join('')}</div>`);
+      } else if (lines.every((l) => /^\s*-\s+/.test(l))) out.push('<ul>' + lines.map((l) => '<li>' + inline(l.replace(/^\s*-\s+/, '')) + '</li>').join('') + '</ul>');
+      else if (/^##\s+/.test(lines[0])) out.push('<h2>' + inline(lines[0].replace(/^##\s+/, '')) + '</h2>' + (lines.length > 1 ? '<p>' + lines.slice(1).map(inline).join('<br>') + '</p>' : ''));
+      else out.push('<p>' + lines.map(inline).join('<br>') + '</p>');
+    }
+    return out.join('\n');
   }
 
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -310,6 +325,11 @@ background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);min-height:100vh}
 .site .prose{font-size:17px;max-width:70ch}
 .site .prose h2{font-size:34px!important;margin:40px 0 12px}
 .site .prose a{color:var(--acc)}
+.site .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:24px 0}
+.site .gallery figure,.site .single figure{margin:0}.site .gallery a,.site .single a{display:block}
+.site .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);display:block;cursor:zoom-in}
+.site .single{margin:24px 0}.site .single img,.site .prose .pic{width:100%;height:auto;border-radius:var(--r);display:block}
+.site figcaption{font-size:13px;color:var(--mut);margin-top:6px}
 .site .prose ul{padding-left:22px}.site .prose li{margin:6px 0}
 .site .ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:56px;align-items:start}
 .site .ev h1{font-size:clamp(44px,6vw,68px);margin-top:12px}
