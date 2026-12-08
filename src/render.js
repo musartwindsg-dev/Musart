@@ -34,7 +34,7 @@
         const pics = lines.slice();
         while (i + 1 < blocks.length && blocks[i + 1].every((l) => IMG_LINE.test(l))) pics.push(...blocks[++i]);
         out.push(`<div class="${pics.length > 1 ? 'gallery' : 'single'}">${pics.map(figure).join('')}</div>`);
-      } else if (lines.every((l) => /^\s*-\s+/.test(l))) out.push('<ul>' + lines.map((l) => '<li>' + inline(l.replace(/^\s*-\s+/, '')) + '</li>').join('') + '</ul>');
+      } else if (lines.every((l) => /^\s*-\s+/.test(l))) out.push('<ul>' + lines.map((l) => { const t = l.replace(/^\s*-\s+/, ''); return /^[~*_\s]*intermission[~*_\s]*$/i.test(t) ? '<li class="int">Intermission</li>' : '<li>' + inline(t) + '</li>'; }).join('') + '</ul>');
       else if (/^##\s+/.test(lines[0])) out.push('<h2>' + inline(lines[0].replace(/^##\s+/, '')) + '</h2>' + (lines.length > 1 ? '<p>' + lines.slice(1).map(inline).join('<br>') + '</p>' : ''));
       else out.push('<p>' + lines.map(inline).join('<br>') + '</p>');
     }
@@ -336,7 +336,7 @@ background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);min-height:100vh}
 .site .lb-b:hover{background:rgba(255,255,255,.15)}
 .site .lb-x{top:16px;right:16px}.site .lb-p{left:16px;top:50%;transform:translateY(-50%)}.site .lb-n{right:16px;top:50%;transform:translateY(-50%)}
 @media(max-width:600px){.site .lb{padding:64px 8px}.site .lb-p,.site .lb-n{top:auto;bottom:14px;transform:none}}
-.site .prose ul{padding-left:22px}.site .prose li{margin:6px 0}
+.site .prose ul{padding-left:22px}.site .prose li.int{list-style:none;margin:14px 0 14px -22px;font-style:italic;color:var(--mut);letter-spacing:.04em}.site .prose li{margin:6px 0}
 .site .ev{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:56px;align-items:start}
 .site .ev h1{font-size:clamp(44px,6vw,68px);margin-top:12px}
 .site .back{text-decoration:none;font-size:14px}
