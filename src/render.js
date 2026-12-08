@@ -170,7 +170,7 @@ ${header(c, true)}
   function concerts(c, o) {
     const { up, past } = splitEvents(c, o.today);
     return `${header(c)}${pageHead('Concerts', 'Upcoming and past performances by MWO and MYWO.')}
-<section class="sec"><div class="wrap"><h2 class="h-sm">Upcoming</h2>${up.length ? `<div class="grid4">${up.map((e) => card(e, o)).join('')}</div>` : '<p class="muted">New concerts will be announced soon.</p>'}
+<section class="sec"><div class="wrap"><h2 class="h-sm">Upcoming</h2>${up.length ? `<div class="grid4">${up.map((e) => card(e, o)).join('')}</div>` : '<p class="muted">No upcoming events at the moment.</p>'}
 ${past.length ? `<h2 class="h-sm gap">Past concerts</h2><div class="grid4">${past.map((e) => card(e, o)).join('')}</div>` : ''}</div></section>`;
   }
 
