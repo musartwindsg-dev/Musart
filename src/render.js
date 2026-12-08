@@ -218,10 +218,8 @@ ${n.image ? `<img class="news-hero" src="${esc(o.img(n.image))}" alt="">` : ''}<
   function contact(c) {
     const s = c.settings, m = safeUrl(s.mapUrl);
     const info = `<div class="facts card-box"><div><dt>Address</dt><dd>${esc(s.address)}${m ? `<br><a href="${esc(m)}">Open in Google Maps</a>` : ''}</dd></div><div><dt>Email</dt><dd><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></dd></div></div>`;
-    const form = `<form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="contact"><p hidden><label>Leave empty <input name="bot-field"></label></p>
-<label>Name<input name="name" required></label><label>Email<input type="email" name="email" required></label><label>Contact number (optional)<input name="phone"></label><label>Message<textarea name="message" rows="5" required></textarea></label><button class="btn btn-acc" type="submit">Send message</button></form>`;
     const p = c.pages.contact;
-    return `${header(c)}${pageHead(p.title, p.intro)}<section class="sec"><div class="wrap two">${'<div class="prose">' + info + md(p.body) + '</div>'}${form}</div></section>`;
+    return `${header(c)}${pageHead(p.title, p.intro)}<section class="sec"><div class="wrap narrow"><div class="prose">${info}${md(p.body)}</div></div></section>`;
   }
 
   function notFound(c) {
