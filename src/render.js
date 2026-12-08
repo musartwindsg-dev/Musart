@@ -185,7 +185,7 @@ ${past.length ? `<h2 class="h-sm gap">Past concerts</h2><div class="grid4">${pas
 <h1>${esc(e.title)}</h1>${e.tagline ? `<p class="tag">${esc(e.tagline)}</p>` : ''}
 <dl class="facts">${rows.map((r) => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
 <div class="btns">${tix ? `<a class="btn btn-acc" href="${esc(tix)}">Book tickets</a>` : ''}${prog ? `<a class="btn btn-line" href="${esc(prog)}">Programme booklet</a>` : ''}</div>
-<div class="prose">${e.summary && !e.body ? `<p>${esc(e.summary)}</p>` : md(e.body)}</div></div></div></section>`;
+<div class="prose"><h2 class="ev-h">About the concert</h2>${e.summary && !e.body ? `<p>${esc(e.summary)}</p>` : md(e.body)}</div></div></div></section>`;
   }
 
   function newsList(c, o) {
@@ -321,7 +321,7 @@ background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);min-height:100vh}
 .site .ph h1{font-size:clamp(44px,6vw,72px)}
 .site .lead{font-size:20px;color:var(--mut);margin:16px 0 0;max-width:640px}
 .site .prose{font-size:17px;max-width:70ch}
-.site .prose h2{font-size:34px!important;margin:40px 0 12px}
+.site .prose h2{font-size:34px!important;margin:40px 0 12px}.site .prose .ev-h{margin-top:8px}
 .site .prose a{color:var(--acc)}
 .site .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:24px 0}
 .site .gallery figure,.site .single figure{margin:0}.site .gallery a,.site .single a{display:block}
@@ -342,7 +342,7 @@ background:var(--bg);color:var(--ink);font:16px/1.6 var(--bf);min-height:100vh}
 .site .back{text-decoration:none;font-size:14px}
 .site .tag{font-family:var(--hf);font-style:italic;font-size:24px;margin:12px 0 0}
 .site .facts{display:grid;gap:14px;margin:28px 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.site .facts dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.site .facts dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);font-weight:600}
 .site .facts dd{margin:2px 0 0}
 .site .card-box{border:1px solid var(--line);padding:22px}
 .site .news-hero{width:100%;margin:24px 0}
